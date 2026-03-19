@@ -84,13 +84,14 @@ jobs:
         run: yarn build:bin
 
   windows:
-    runs-on: windows-latest
+    runs-on: windows-2022
     continue-on-error: false
     timeout-minutes: 45
 
     env:
       # MARKTEXT_IS_STABLE: 1
       MARKTEXT_EXIT_ON_ERROR: 1
+      GYP_MSVS_VERSION: 2022
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
@@ -105,12 +106,13 @@ jobs:
           cache: yarn
           cache-dependency-path: yarn.lock
 
+      # electron-rebuild invokes node-gyp directly and reads GYP_MSVS_VERSION.
       # Pin node-gyp to a release that still supports Node 16.
       - name: Fix node-gyp
         run: |
           npm install --global node-gyp@10.3.1
           npm prefix -g | % {npm config set node_gyp "$_\node_modules\node-gyp\bin\node-gyp.js"}
-          npm config set msvs_version 2022
+          npm config set msvs_version $env:GYP_MSVS_VERSION
           node-gyp install
         shell: pwsh
 
@@ -145,8 +147,9 @@ jobs:
           yarn run lint
           yarn run validate-licenses
 
-      - name: Run unit and E2E tests
-        run: yarn run test
+      # Playwright E2E is already covered on Unix runners.
+      - name: Run unit tests
+        run: yarn run unit
 
       - name: Build
         run: yarn build:bin

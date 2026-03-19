@@ -1,5 +1,6 @@
 const os = require('os')
 const path = require('path')
+const electron = require('electron')
 const { _electron } = require('playwright')
 
 const mainEntrypoint = 'dist/electron/main.js'
@@ -15,14 +16,23 @@ const getTempPath = () => {
 }
 
 const getElectronPath = () => {
-  const launcherName = process.platform === 'win32' ? 'electron.cmd' : 'electron'
-  return path.resolve(path.join('node_modules', '.bin', launcherName))
+  return electron
+}
+
+const getElectronRuntimeArgs = () => {
+  return process.env.CI && process.platform === 'linux'
+    ? ['--no-sandbox']
+    : []
 }
 
 const launchElectron = async userArgs => {
   userArgs = userArgs || []
   const executablePath = getElectronPath()
-  const args = [mainEntrypoint, '--user-data-dir', getTempPath()].concat(userArgs)
+  const args = getElectronRuntimeArgs().concat([
+    mainEntrypoint,
+    '--user-data-dir',
+    getTempPath()
+  ], userArgs)
   const app = await _electron.launch({
     executablePath,
     args,

@@ -50,6 +50,9 @@ module.exports = config => {
     customLaunchers: {
       CustomElectron: {
         base: 'Electron',
+        flags: process.env.CI && process.platform === 'linux'
+          ? ['--no-sandbox']
+          : [],
         browserWindowOptions: {
           webPreferences: {
             contextIsolation: false,
