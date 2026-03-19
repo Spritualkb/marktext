@@ -1,6 +1,7 @@
 import path from 'path'
 import { shell } from 'electron'
 import { isFile } from 'common/filesystem'
+import { t } from 'common/ui/translation'
 import * as actions from '../actions/help'
 import { checkUpdates } from '../actions/marktext'
 
@@ -29,68 +30,68 @@ const isUpdatable = () => {
 
 export default function () {
   const helpMenu = {
-    label: '&Help',
+    label: t('&Help'),
     role: 'help',
     submenu: [{
-      label: 'Quick Start...',
+      label: t('Quick Start...'),
       click () {
-        shell.openExternal('https://github.com/marktext/marktext/blob/master/docs/README.md')
+        shell.openExternal('https://github.com/Spritualkb/marktext/blob/develop/docs/README.md')
       }
     }, {
-      label: 'Markdown Reference...',
+      label: t('Markdown Reference...'),
       click () {
-        shell.openExternal('https://github.com/marktext/marktext/blob/master/docs/MARKDOWN_SYNTAX.md')
+        shell.openExternal('https://github.com/Spritualkb/marktext/blob/develop/docs/MARKDOWN_SYNTAX.md')
       }
     }, {
-      label: 'Changelog...',
+      label: t('Changelog...'),
       click () {
-        shell.openExternal('https://github.com/marktext/marktext/blob/master/.github/CHANGELOG.md')
+        shell.openExternal('https://github.com/Spritualkb/marktext/blob/develop/.github/CHANGELOG.md')
       }
     }, {
       type: 'separator'
     }, {
-      label: 'Donate via Open Collective...',
+      label: t('Donate via Open Collective...'),
       click (item, win) {
         shell.openExternal('https://opencollective.com/marktext')
       }
     }, {
-      label: 'Feedback via Twitter...',
+      label: t('Feedback via Twitter...'),
       click (item, win) {
         actions.showTweetDialog(win, 'twitter')
       }
     }, {
-      label: 'Report Issue or Request Feature...',
+      label: t('Report Issue or Request Feature...'),
       click () {
-        shell.openExternal('https://github.com/marktext/marktext/issues')
+        shell.openExternal('https://github.com/Spritualkb/marktext/issues')
       }
     }, {
       type: 'separator'
     }, {
-      label: 'Website...',
+      label: t('Website...'),
       click () {
-        shell.openExternal('https://github.com/marktext/marktext')
+        shell.openExternal('https://github.com/Spritualkb/marktext')
       }
     }, {
-      label: 'Watch on GitHub...',
+      label: t('Watch on GitHub...'),
       click () {
-        shell.openExternal('https://github.com/marktext/marktext')
+        shell.openExternal('https://github.com/Spritualkb/marktext')
       }
     }, {
-      label: 'Follow us on Github...',
+      label: t('Follow us on Github...'),
       click () {
         shell.openExternal('https://github.com/Jocs')
       }
     }, {
-      label: 'Follow us on Twitter...',
+      label: t('Follow us on Twitter...'),
       click () {
         shell.openExternal('https://twitter.com/marktextapp')
       }
     }, {
       type: 'separator'
     }, {
-      label: 'License...',
+      label: t('License...'),
       click () {
-        shell.openExternal('https://github.com/marktext/marktext/blob/master/LICENSE')
+        shell.openExternal('https://github.com/Spritualkb/marktext/blob/develop/LICENSE')
       }
     }]
   }
@@ -99,7 +100,7 @@ export default function () {
     helpMenu.submenu.push({
       type: 'separator'
     }, {
-      label: 'Check for updates...',
+      label: t('Check for updates...'),
       click (menuItem, browserWindow) {
         checkUpdates(browserWindow)
       }
@@ -110,7 +111,7 @@ export default function () {
     helpMenu.submenu.push({
       type: 'separator'
     }, {
-      label: 'About MarkText...',
+      label: '关于 MarkText 中文版...',
       click (menuItem, browserWindow) {
         actions.showAboutDialog(browserWindow)
       }

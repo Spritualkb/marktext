@@ -2,6 +2,7 @@ import copyIcon from '../../assets/pngicon/copy/2.png'
 import newIcon from '../../assets/pngicon/paragraph/2.png'
 import deleteIcon from '../../assets/pngicon/delete/2.png'
 import turnIcon from '../../assets/pngicon/turninto/2.png'
+import { t } from 'common/ui/translation'
 import { isOsx } from '../../config'
 import { quickInsertObj } from '../quickInsert/config'
 
@@ -15,21 +16,21 @@ const COMMAND_KEY = isOsx ? '⌘' : '⌃'
 export const menu = [{
   icon: copyIcon,
   label: 'duplicate',
-  text: 'Duplicate',
+  text: t('Duplicate'),
   shortCut: `⇧${COMMAND_KEY}P`
 }, {
   icon: turnIcon,
   label: 'turnInto',
-  text: 'Turn Into'
+  text: t('Turn Into')
 }, {
   icon: newIcon,
   label: 'new',
-  text: 'New Paragraph',
+  text: t('New Paragraph'),
   shortCut: `⇧${COMMAND_KEY}N`
 }, {
   icon: deleteIcon,
   label: 'delete',
-  text: 'Delete',
+  text: t('Delete'),
   shortCut: `⇧${COMMAND_KEY}D`
 }]
 

@@ -1,15 +1,16 @@
 import { ipcRenderer } from 'electron'
+import { t } from 'common/ui/translation'
 import { delay } from '@/util'
 import bus from '../bus'
 
-const crlfDescription = 'Carriage return and line feed (CRLF)'
-const lfDescription = 'Line feed (LF)'
+const crlfDescription = t('Carriage return and line feed (CRLF)')
+const lfDescription = t('Line feed (LF)')
 
 class LineEndingCommand {
   constructor (editorState) {
     this.id = 'file.line-ending'
-    this.description = 'File: Change Line Ending'
-    this.placeholder = 'Select an option'
+    this.description = t('File: Change Line Ending')
+    this.placeholder = t('Select an option')
 
     this.subcommands = [{
       id: 'file.line-ending-crlf',
@@ -30,12 +31,12 @@ class LineEndingCommand {
     const { lineEnding } = this._editorState.currentFile
     if (lineEnding === 'crlf') {
       this.subcommandSelectedIndex = 0
-      this.subcommands[0].description = `${crlfDescription} - current`
+      this.subcommands[0].description = `${crlfDescription} - 当前`
       this.subcommands[1].description = lfDescription
     } else {
       this.subcommandSelectedIndex = 1
       this.subcommands[0].description = crlfDescription
-      this.subcommands[1].description = `${lfDescription} - current`
+      this.subcommands[1].description = `${lfDescription} - 当前`
     }
   }
 

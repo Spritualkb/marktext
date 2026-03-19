@@ -18,8 +18,8 @@
           <div class="img-wrapper">
             <img :src="`${importIcon.url}`" alt="import file">
           </div>
-          <div>Import or Open</div>
-          <p> Drop here to get you stuff into MarkText</p>
+          <div>导入或打开</div>
+          <p>将文件拖到这里，在 MarkText 中文版中导入或打开</p>
         </div>
         <div class="file-list">
           <div>.md</div>

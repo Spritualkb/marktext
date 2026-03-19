@@ -8,11 +8,11 @@
       width="450px"
     >
       <div slot="title" class="title">
-        <span>Send us feedback via tweet</span>
+        <span>通过推文发送反馈</span>
       </div>
       <div class="body">
         <div class="feeling">
-          <div>What's your experience feelings?</div>
+          <div>你的使用感受如何？</div>
           <ul>
             <li
               :class="{ 'active': selectedFace === 'smile' }"
@@ -33,7 +33,7 @@
           </ul>
         </div>
         <div class="feedback">
-          <div>Tell us your feedback?</div>
+          <div>告诉我们你的反馈</div>
           <textarea
             cols="30" rows="10" v-model="value" ref="textarea"
           ></textarea>
@@ -47,7 +47,7 @@
             <svg class="icon" aria-hidden="true">
               <use xlink:href="#icon-github"></use>
             </svg>
-            Report bug or feature request via github
+            通过 GitHub 提交问题或功能请求
           </a>
           <a
             href="javascript:;"
@@ -58,7 +58,7 @@
             <svg class="icon" aria-hidden="true">
               <use xlink:href="#icon-twitter"></use>
             </svg>
-            Tweet
+            发送推文
           </a>
         </div>
       </div>
@@ -97,7 +97,7 @@ export default {
       this.selectedFace = name
     },
     reportViaGithub () {
-      shell.openExternal('https://github.com/marktext/marktext/issues/new')
+      shell.openExternal('https://github.com/Spritualkb/marktext/issues/new')
     },
     reportViaTwitter () {
       const { value, selectedFace } = this
@@ -106,7 +106,7 @@ export default {
 
       const params = {
         via: 'marktextme',
-        url: encodeURI('https://github.com/marktext/marktext/'),
+        url: encodeURI('https://github.com/Spritualkb/marktext/'),
         text: value
       }
 

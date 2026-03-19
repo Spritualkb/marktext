@@ -1,8 +1,8 @@
 {
   "name": "marktext",
   "version": "0.17.1",
-  "homepage": "https://github.com/marktext/marktext/",
-  "description": "Next generation markdown editor",
+  "homepage": "https://github.com/Spritualkb/marktext/",
+  "description": "MarkText 中文版，下一代 Markdown 编辑器",
   "license": "MIT",
   "main": "./dist/electron/main.js",
   "scripts": {
@@ -10,6 +10,7 @@
     "release:linux": "node .electron-vue/build.js && electron-builder build --linux",
     "release:mac": "node .electron-vue/build.js && electron-builder build --mac",
     "release:win": "node .electron-vue/build.js && electron-builder build --win",
+    "release:github": "node tools/publishReleaseBranch.js",
     "build": "node .electron-vue/build.js && electron-builder",
     "build:bin": "node .electron-vue/build.js && electron-builder --dir",
     "build:clean": "cross-env BUILD_TARGET=clean node .electron-vue/build.js",
@@ -182,10 +183,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:marktext/marktext.git"
+    "url": "git@github.com:Spritualkb/marktext.git"
   },
   "bugs": {
-    "url": "https://github.com/marktext/marktext/issues"
+    "url": "https://github.com/Spritualkb/marktext/issues"
   },
   "author": {
     "name": "Jocs",

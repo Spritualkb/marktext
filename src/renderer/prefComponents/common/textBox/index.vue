@@ -1,7 +1,7 @@
 <template>
   <section class="pref-text-box-item" :class="{'ag-underdevelop': disable}">
     <div class="description">
-      <span>{{description}}:</span>
+      <span>{{t(description)}}:</span>
       <i class="el-icon-info" v-if="more"
         @click="handleMoreClick"
       ></i>
@@ -9,20 +9,21 @@
     <el-input
       class="input"
       :class="{error: invalidInput}"
-      :placeholder="defaultValue"
+      :placeholder="t(defaultValue)"
       v-model="inputText"
       @input="handleInput"
       size="small"
       clearable>
     </el-input>
     <div v-if="notes" class="notes">
-      {{notes}}
+      {{t(notes)}}
     </div>
   </section>
 </template>
 
 <script>
 import { shell } from 'electron'
+import { t } from 'common/ui/translation'
 
 export default {
   data () {
@@ -65,6 +66,7 @@ export default {
     }
   },
   methods: {
+    t,
     handleMoreClick () {
       if (typeof this.more === 'string') {
         shell.openExternal(this.more)

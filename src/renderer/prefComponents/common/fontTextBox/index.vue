@@ -1,7 +1,7 @@
 <template>
   <section class="pref-font-input-item" :class="{'ag-underdevelop': disable}">
     <div class="description">
-      <span>{{description}}:</span>
+      <span>{{t(description)}}:</span>
       <i class="el-icon-info" v-if="more" @click="handleMoreClick"></i>
     </div>
     <el-autocomplete
@@ -9,7 +9,7 @@
       popper-class="font-autocomplete-popper"
       v-model="selectValue"
       :fetch-suggestions="querySearch"
-      placeholder="Select font..."
+      :placeholder="t('Select font...')"
       @select="handleSelect"
     >
       <i class="el-icon-arrow-down el-input__icon" slot="suffix"></i>
@@ -22,6 +22,7 @@
 
 <script>
 import { shell } from 'electron'
+import { t } from 'common/ui/translation'
 
 // Example of fontmanager-redux objects:
 // {
@@ -78,6 +79,7 @@ export default {
   },
 
   methods: {
+    t,
     querySearch (queryString, callback) {
       const fontFamilies = this.fontFamilies
       const results = queryString && this.defaultValue !== queryString

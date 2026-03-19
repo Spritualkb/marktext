@@ -136,7 +136,7 @@ class EditorWindow extends BaseWindow {
         return
       }
 
-      const msg = `The renderer process has crashed unexpected or is killed (${reason}).`
+      const msg = `渲染进程异常崩溃或被终止（${reason}）。`
       log.error(msg)
 
       if (reason === 'abnormal-exit') {
@@ -145,8 +145,8 @@ class EditorWindow extends BaseWindow {
 
       const { response } = await dialog.showMessageBox(win, {
         type: 'warning',
-        buttons: ['Close', 'Reload', 'Keep It Open'],
-        message: 'MarkText has crashed',
+        buttons: ['关闭', '重新加载', '保持打开'],
+        message: 'MarkText 中文版已崩溃',
         detail: msg
       })
 

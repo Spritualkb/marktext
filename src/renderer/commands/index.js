@@ -1,6 +1,7 @@
 // List of all static commands that are loaded into command center.
 import { ipcRenderer, shell } from 'electron'
 import { getCurrentWindow } from '@electron/remote'
+import { t } from 'common/ui/translation'
 import bus from '../bus'
 import { delay, isOsx } from '@/util'
 import { isUpdatable } from './utils'
@@ -529,27 +530,27 @@ const commands = [
     id: 'window.change-theme',
     subcommands: [{
       id: 'window.change-theme-light',
-      description: 'Cadmium Light',
+      description: t('Cadmium Light'),
       value: 'light'
     }, {
       id: 'window.change-theme-dark',
-      description: 'Dark',
+      description: t('Dark'),
       value: 'dark'
     }, {
       id: 'window.change-theme-graphite',
-      description: 'Graphite',
+      description: t('Graphite'),
       value: 'graphite'
     }, {
       id: 'window.change-theme-material-dark',
-      description: 'Material Dark',
+      description: t('Material Dark'),
       value: 'material-dark'
     }, {
       id: 'window.change-theme-one-dark',
-      description: 'One Dark',
+      description: t('One Dark'),
       value: 'one-dark'
     }, {
       id: 'window.change-theme-ulysses',
-      description: 'Ulysses',
+      description: t('Ulysses'),
       value: 'ulysses'
     }],
     executeSubcommand: async (_, theme) => {
@@ -595,11 +596,11 @@ const commands = [
     id: 'view.text-direction',
     subcommands: [{
       id: 'view.text-direction-ltr',
-      description: 'Left to Right',
+      description: t('Left to Right'),
       value: 'ltr'
     }, {
       id: 'view.text-direction-rtl',
-      description: 'Right to Left',
+      description: t('Right to Left'),
       value: 'rtl'
     }],
     executeSubcommand: async (_, value) => {
@@ -623,12 +624,12 @@ const commands = [
   }, {
     id: 'docs.user-guide',
     execute: async () => {
-      shell.openExternal('https://github.com/marktext/marktext/blob/master/docs/README.md')
+      shell.openExternal('https://github.com/Spritualkb/marktext/blob/develop/docs/README.md')
     }
   }, {
     id: 'docs.markdown-syntax',
     execute: async () => {
-      shell.openExternal('https://github.com/marktext/marktext/blob/master/docs/MARKDOWN_SYNTAX.md')
+      shell.openExternal('https://github.com/Spritualkb/marktext/blob/develop/docs/MARKDOWN_SYNTAX.md')
     }
   },
 

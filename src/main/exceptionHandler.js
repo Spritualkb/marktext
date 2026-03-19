@@ -13,8 +13,8 @@ import { createAndOpenGitHubIssueUrl } from './utils/createGitHubIssue'
 
 const EXIT_ON_ERROR = !!process.env.MARKTEXT_EXIT_ON_ERROR
 const SHOW_ERROR_DIALOG = !process.env.MARKTEXT_ERROR_INTERACTION
-const ERROR_MSG_MAIN = 'An unexpected error occurred in the main process'
-const ERROR_MSG_RENDERER = 'An unexpected error occurred in the renderer process'
+const ERROR_MSG_MAIN = '主进程发生了意外错误'
+const ERROR_MSG_RENDERER = '渲染进程发生了意外错误'
 
 let logger = s => console.error(s)
 
@@ -41,7 +41,7 @@ const handleError = async (title, error, type) => {
   }
 
   if (EXIT_ON_ERROR) {
-    console.log('MarkText was terminated due to an unexpected error (MARKTEXT_EXIT_ON_ERROR variable was set)!')
+    console.log('MarkText 中文版因意外错误而终止（已设置 MARKTEXT_EXIT_ON_ERROR 变量）！')
     process.exit(1)
     // eslint, don't lie to me, the return statement is important!
     return // eslint-disable-line no-unreachable
@@ -55,9 +55,9 @@ const handleError = async (title, error, type) => {
     const { response } = await dialog.showMessageBox({
       type: 'error',
       buttons: [
-        'OK',
-        'Copy Error',
-        'Report...'
+        '确定',
+        '复制错误信息',
+        '提交反馈...'
       ],
       defaultId: 0,
       noLink: true,
@@ -71,23 +71,23 @@ const handleError = async (title, error, type) => {
         break
       }
       case 2: {
-        const issueTitle = message ? `Unexpected error: ${message}` : title
+        const issueTitle = message ? `意外错误：${message}` : title
         createAndOpenGitHubIssueUrl(
           issueTitle,
-          `### Description
+          `### 问题描述
 
 ${title}.
 
-<!-- Please describe, how the bug occurred -->
+<!-- 请补充说明问题是如何发生的 -->
 
-### Stack Trace
+### 堆栈信息
 
 \`\`\`\n${stack}\n\`\`\`
 
-### Version
+### 版本信息
 
-MarkText: ${global.MARKTEXT_VERSION_STRING}
-Operating system: ${getOSInformation()}`)
+MarkText 中文版: ${global.MARKTEXT_VERSION_STRING}
+操作系统: ${getOSInformation()}`)
         break
       }
     }

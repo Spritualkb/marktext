@@ -1,6 +1,7 @@
 import path from 'path'
 import { ipcRenderer } from 'electron'
 import { isChildOfDirectory, hasMarkdownExtension, MARKDOWN_INCLUSIONS } from '../../common/filesystem/paths'
+import { t } from 'common/ui/translation'
 import bus from '../bus'
 import { delay } from '@/util'
 import FileSearcher from '@/node/fileSearcher'
@@ -11,8 +12,8 @@ const SPECIAL_CHARS = /[\[\]\\^$.\|\?\*\+\(\)\/]{1}/g // eslint-disable-line no-
 class QuickOpenCommand {
   constructor (rootState) {
     this.id = 'file.quick-open'
-    this.description = 'File: Quick Open'
-    this.placeholder = 'Search file to open'
+    this.description = t('File: Quick Open')
+    this.placeholder = t('Search file to open')
     this.shortcut = null
 
     this.subcommands = []

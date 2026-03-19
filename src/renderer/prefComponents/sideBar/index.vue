@@ -1,12 +1,12 @@
 <template>
   <div class="pref-sidebar">
-    <h3 class="title">Preferences</h3>
+    <h3 class="title">偏好设置</h3>
     <section class="search-wrapper">
       <el-autocomplete
         popper-class="pref-autocomplete"
         v-model="state"
         :fetch-suggestions="querySearch"
-        placeholder="Search preferences"
+        placeholder="搜索偏好设置"
         :trigger-on-focus="false"
         @select="handleSelect">
         <i
@@ -71,12 +71,12 @@ export default {
     },
     handleSelect (item) {
       this.$router.push({
-        path: `/preference/${item.category.toLowerCase()}`
+        path: `/preference/${item.label}`
       })
     },
     handleCategoryItemClick (item) {
       const { currentCategory } = this
-      if (item.name.toLowerCase() !== currentCategory) {
+      if (item.label !== currentCategory) {
         this.$router.push({
           path: item.path
         })

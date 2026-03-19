@@ -1,18 +1,19 @@
 import { ipcRenderer } from 'electron'
+import { t } from 'common/ui/translation'
 import { delay } from '@/util'
 import bus from '../bus'
 
 const descriptions = [
-  'Trim all trailing newlines',
-  'Ensure single newline',
-  'Disabled'
+  t('Trim all trailing newlines'),
+  t('Ensure single newline'),
+  t('Disabled')
 ]
 
 class TrailingNewlineCommand {
   constructor (editorState) {
     this.id = 'file.trailing-newline'
-    this.description = 'File: Trailing Newline'
-    this.placeholder = 'Select an option'
+    this.description = t('File: Trailing Newline')
+    this.placeholder = t('Select an option')
 
     this.subcommands = []
     this.subcommandSelectedIndex = -1
@@ -41,7 +42,7 @@ class TrailingNewlineCommand {
       description: descriptions[2],
       value: 3
     }]
-    this.subcommands[index].description = `${descriptions[index]} - current`
+    this.subcommands[index].description = `${descriptions[index]} - 当前`
     this.subcommandSelectedIndex = index
   }
 

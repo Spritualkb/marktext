@@ -1,8 +1,10 @@
+import { t } from 'common/ui/translation'
+
 export const titleBarStyleOptions = [{
-  label: 'Custom',
+  label: t('Custom'),
   value: 'custom'
 }, {
-  label: 'Native',
+  label: t('Native'),
   value: 'native'
 }]
 
@@ -48,17 +50,20 @@ export const zoomOptions = [{
 }]
 
 export const fileSortByOptions = [{
-  label: 'Creation time',
+  label: t('Creation time'),
   value: 'created'
 }, {
-  label: 'Modification time',
+  label: t('Modification time'),
   value: 'modified'
 }, {
-  label: 'Title',
+  label: t('Title'),
   value: 'title'
 }]
 
 export const languageOptions = [{
-  label: 'English',
+  label: '简体中文',
+  value: 'zh-CN'
+}, {
+  label: '英文',
   value: 'en'
 }]

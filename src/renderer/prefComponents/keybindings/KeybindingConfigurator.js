@@ -1,5 +1,6 @@
 import { ipcRenderer } from 'electron'
 import { isEqualAccelerator } from 'common/keybinding'
+import { t } from 'common/ui/translation'
 import getCommandDescriptionById from '@/commands/descriptions'
 import { isOsx } from '@/util'
 
@@ -53,7 +54,7 @@ export default class KeybindingConfigurator {
     } else {
       accelerator = defaultKeybindings.get(id)
     }
-    return { id, description, accelerator, type }
+    return { id, description: t(description), accelerator, type }
   }
 
   getKeybindings () {

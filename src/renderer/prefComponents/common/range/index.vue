@@ -1,7 +1,7 @@
 <template>
   <section class="pref-range-item" :class="{'ag-underdevelop': disable}">
     <div class="description">
-      <span>{{description}}:</span> <span class="value" v-if="selectValue">{{selectValue}} <span v-if="unit">{{unit}}</span></span>
+      <span>{{t(description)}}:</span> <span class="value" v-if="selectValue">{{selectValue}} <span v-if="unit">{{unit}}</span></span>
       <i class="el-icon-info" v-if="more"
         @click="handleMoreClick"
       ></i>
@@ -19,6 +19,7 @@
 
 <script>
 import { shell } from 'electron'
+import { t } from 'common/ui/translation'
 
 export default {
   data () {
@@ -48,6 +49,7 @@ export default {
     }
   },
   methods: {
+    t,
     handleMoreClick () {
       if (typeof this.more === 'string') {
         shell.openExternal(this.more)

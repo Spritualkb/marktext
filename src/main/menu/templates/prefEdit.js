@@ -1,22 +1,24 @@
+import { t } from 'common/ui/translation'
+
 export default function (keybindings) {
   return {
-    label: 'Edit',
+    label: t('Edit'),
     submenu: [{
-      label: 'Cut',
+      label: t('Cut'),
       accelerator: keybindings.getAccelerator('edit.cut'),
       role: 'cut'
     }, {
-      label: 'Copy',
+      label: t('Copy'),
       accelerator: keybindings.getAccelerator('edit.copy'),
       role: 'copy'
     }, {
-      label: 'Paste',
+      label: t('Paste'),
       accelerator: keybindings.getAccelerator('edit.paste'),
       role: 'paste'
     }, {
       type: 'separator'
     }, {
-      label: 'Select All',
+      label: t('Select All'),
       accelerator: keybindings.getAccelerator('edit.select-all'),
       role: 'selectAll'
     }]

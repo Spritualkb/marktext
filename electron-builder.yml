@@ -1,5 +1,9 @@
-productName: "MarkText"
+productName: "MarkText 中文版"
 appId: "com.github.marktext.marktext"
+publish:
+  provider: "github"
+  owner: "Spritualkb"
+  repo: "marktext"
 
 asar: true
 asarUnpack:
@@ -103,7 +107,7 @@ nsis:
 linux:
   artifactName: "marktext-${arch}.${ext}"
   executableName: "marktext"
-  description: "A simple and elegant open-source markdown editor that focused on speed and usability."
+  description: "MarkText 中文版，一个简洁优雅、专注于速度和可用性的开源 Markdown 编辑器。"
   maintainer: "MarkText Contributors"
   category: "Office;TextEditor;Utility"
   mimeTypes:

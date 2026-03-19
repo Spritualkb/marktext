@@ -17,29 +17,29 @@ const cli = () => {
 
   const args = parseArgs(argv, true)
   if (args['--help']) {
-    write(`Usage: marktext [commands] [path ...]
+    write(`用法：marktext [命令] [路径 ...]
 
-  Available commands:
+  可用命令：
 
-        --debug                   Enable debug mode
-        --safe                    Disable plugins and other user configuration
-    -n, --new-window              Open a new window on second-instance
-        --user-data-dir           Change the user data directory
-        --disable-gpu             Disable GPU hardware acceleration
-        --disable-spellcheck      Disable built-in spellchecker
-    -v, --verbose                 Be verbose
-        --version                 Print version information
-    -h, --help                    Print this help message
+        --debug                   启用调试模式
+        --safe                    禁用插件和其他用户配置
+    -n, --new-window              在第二实例中打开新窗口
+        --user-data-dir           更改用户数据目录
+        --disable-gpu             禁用 GPU 硬件加速
+        --disable-spellcheck      禁用内置拼写检查
+    -v, --verbose                 输出详细日志
+        --version                 显示版本信息
+    -h, --help                    显示此帮助信息
 `)
     process.exit(0)
   }
 
   if (args['--version']) {
-    writeLine(`MarkText: ${global.MARKTEXT_VERSION_STRING}`)
+    writeLine(`MarkText 中文版: ${global.MARKTEXT_VERSION_STRING}`)
     writeLine(`Node.js: ${process.versions.node}`)
     writeLine(`Electron: ${process.versions.electron}`)
     writeLine(`Chromium: ${process.versions.chrome}`)
-    writeLine(`OS: ${os.type()} ${os.arch()} ${os.release()}`)
+    writeLine(`操作系统: ${os.type()} ${os.arch()} ${os.release()}`)
     process.exit(0)
   }
 

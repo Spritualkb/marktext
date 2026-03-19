@@ -7,17 +7,21 @@
       <slot name="children"/>
     </div>
     <div v-if="notes" class="notes">
-      {{notes}}
+      {{t(notes)}}
     </div>
     </div>
   </section>
 </template>
 
 <script>
+import { t } from 'common/ui/translation'
 
 export default {
   props: {
     notes: String
+  },
+  methods: {
+    t
   }
 }
 </script>

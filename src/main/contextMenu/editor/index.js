@@ -1,4 +1,5 @@
 import { Menu, MenuItem } from 'electron'
+import { t } from 'common/ui/translation'
 import {
   CUT,
   COPY,
@@ -37,7 +38,7 @@ export const showEditorContextMenu = (win, event, params, isSpellcheckerEnabled)
     if (isSpellcheckerEnabled) {
       const spellingSubmenu = spellcheckMenuBuilder(isMisspelled, misspelledWord, dictionarySuggestions)
       menu.append(new MenuItem({
-        label: 'Spelling...',
+        label: t('Spelling...'),
         submenu: spellingSubmenu
       }))
       menu.append(new MenuItem(SEPARATOR))

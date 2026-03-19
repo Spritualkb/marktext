@@ -1,4 +1,5 @@
 import bus from '../bus'
+import { t } from 'common/ui/translation'
 import notice from '@/services/notification'
 import { delay } from '@/util'
 import { SpellChecker } from '@/spellchecker'
@@ -8,8 +9,8 @@ import { getLanguageName } from '@/spellchecker/languageMap'
 class SpellcheckerLanguageCommand {
   constructor (spellchecker) {
     this.id = 'spellchecker.switch-language'
-    this.description = 'Spelling: Switch language'
-    this.placeholder = 'Select a language to switch to'
+    this.description = t('Spelling: Switch language')
+    this.placeholder = t('Select a language to switch to')
     this.shortcut = null
 
     this.spellchecker = spellchecker
@@ -43,9 +44,9 @@ class SpellcheckerLanguageCommand {
       bus.$emit('switch-spellchecker-language', command.value)
     } else {
       notice.notify({
-        title: 'Spelling',
+        title: '拼写',
         type: 'warning',
-        message: 'Cannot change language because spellchecker is disabled.'
+        message: t('Cannot change language because spellchecker is disabled.')
       })
     }
   }

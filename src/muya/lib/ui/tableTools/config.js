@@ -1,32 +1,34 @@
+import { t } from 'common/ui/translation'
+
 export const toolList = {
   left: [{
-    label: 'Insert Row Above',
+    label: t('Insert Row Above'),
     action: 'insert',
     location: 'previous',
     target: 'row'
   }, {
-    label: 'Insert Row Below',
+    label: t('Insert Row Below'),
     action: 'insert',
     location: 'next',
     target: 'row'
   }, {
-    label: 'Remove Row',
+    label: t('Remove Row'),
     action: 'remove',
     location: 'current',
     target: 'row'
   }],
   bottom: [{
-    label: 'Insert Column Left',
+    label: t('Insert Column Left'),
     action: 'insert',
     location: 'left',
     target: 'column'
   }, {
-    label: 'Insert Column Right',
+    label: t('Insert Column Right'),
     action: 'insert',
     location: 'right',
     target: 'column'
   }, {
-    label: 'Remove Column',
+    label: t('Remove Column'),
     action: 'remove',
     location: 'current',
     target: 'column'

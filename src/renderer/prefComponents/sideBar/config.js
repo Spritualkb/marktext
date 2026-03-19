@@ -1,3 +1,4 @@
+import { t } from 'common/ui/translation'
 import GeneralIcon from '@/assets/icons/pref_general.svg'
 import EditorIcon from '@/assets/icons/pref_editor.svg'
 import MarkdownIcon from '@/assets/icons/pref_markdown.svg'
@@ -9,37 +10,37 @@ import KeyBindingIcon from '@/assets/icons/pref_key_binding.svg'
 import preferences from '../../../main/preferences/schema'
 
 export const category = [{
-  name: 'General',
+  name: t('General'),
   label: 'general',
   icon: GeneralIcon,
   path: '/preference/general'
 }, {
-  name: 'Editor',
+  name: t('Editor'),
   label: 'editor',
   icon: EditorIcon,
   path: '/preference/editor'
 }, {
-  name: 'Markdown',
+  name: t('Markdown'),
   label: 'markdown',
   icon: MarkdownIcon,
   path: '/preference/markdown'
 }, {
-  name: 'Spelling',
+  name: t('Spelling'),
   label: 'spelling',
   icon: SpellIcon,
   path: '/preference/spelling'
 }, {
-  name: 'Theme',
+  name: t('Theme'),
   label: 'theme',
   icon: ThemeIcon,
   path: '/preference/theme'
 }, {
-  name: 'Image',
+  name: t('Image'),
   label: 'image',
   icon: ImageIcon,
   path: '/preference/image'
 }, {
-  name: 'Key Bindings',
+  name: t('Key Bindings'),
   label: 'keybindings',
   icon: KeyBindingIcon,
   path: '/preference/keybindings'
@@ -47,13 +48,18 @@ export const category = [{
 
 export const searchContent = Object.keys(preferences).map(k => {
   const { description, enum: emums } = preferences[k]
-  let [category, preference] = description.split('--')
+  let [categoryName, preference] = description.split('--')
+  const label = categoryName.toLowerCase()
+  const categoryItem = category.find(c => c.label === label)
+  const localizedCategory = categoryItem ? categoryItem.name : t(categoryName)
+  let localizedPreference = t(preference)
   if (Array.isArray(emums)) {
-    preference += ` optional values: ${emums.join(', ')}`
+    localizedPreference += ` ${t('Optional values')}: ${emums.join(', ')}`
   }
   return {
-    category,
-    preference
+    label,
+    category: localizedCategory,
+    preference: localizedPreference
   }
 })
-  .filter(({ category: ca }) => category.some(c => c.label === ca.toLowerCase()))
+  .filter(({ label }) => category.some(c => c.label === label))

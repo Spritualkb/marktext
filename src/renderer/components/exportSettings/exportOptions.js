@@ -18,44 +18,44 @@ export const pageSizeList = [
     label: 'Tabloid (17" x 11")',
     value: 'Tabloid'
   }, {
-    label: 'Custom',
+    label: '自定义',
     value: 'custom'
   }
 ]
 
 export const headerFooterTypes = [
   {
-    label: 'None',
+    label: '无',
     value: 0
   }, {
-    label: 'Single cell',
+    label: '单栏',
     value: 1
   }, {
-    label: 'Three cells',
+    label: '三栏',
     value: 2
   }
 ]
 
 export const headerFooterStyles = [
   {
-    label: 'Default',
+    label: '默认',
     value: 0
   }, {
-    label: 'Simple',
+    label: '简洁',
     value: 1
   }, {
-    label: 'Styled',
+    label: '样式化',
     value: 2
   }
 ]
 
 export const exportThemeList = [{
-  label: 'Academic',
+  label: 'Academic 学术',
   value: 'academic'
 }, {
-  label: 'GitHub (Default)',
+  label: 'GitHub（默认）',
   value: 'default'
 }, {
-  label: 'Liber',
+  label: 'Liber 主题',
   value: 'liber'
 }]

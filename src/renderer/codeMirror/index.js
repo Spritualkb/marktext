@@ -126,8 +126,8 @@ export const setMode = (doc, text) => {
 
   if (!m) {
     const errMsg = !text
-      ? 'You\'d better provided a language mode when you create code block'
-      : `${text} is not a valid language mode!`
+      ? '创建代码块时最好提供语言模式'
+      : `${text} 不是有效的语言模式！`
     return Promise.reject(errMsg) // eslint-disable-line prefer-promise-reject-errors
   }
 

@@ -1,13 +1,13 @@
 <template>
   <section class="pref-switch-item" :class="{'ag-underdevelop': disable}">
     <div class="description">
-      <span>{{description}}:</span>
+      <span>{{t(description)}}:</span>
       <i class="el-icon-info" v-if="more"
         @click="handleMoreClick"
       ></i>
       <el-tooltip
         v-else-if="detailedDescription"
-        :content="detailedDescription"
+        :content="t(detailedDescription)"
         class="item"
         effect="dark"
         placement="top-start"
@@ -15,7 +15,7 @@
         <i class="el-icon-info"></i>
       </el-tooltip>
       <span v-if="notes" class="notes">
-        {{notes}}
+        {{t(notes)}}
       </span>
     </div>
     <el-switch
@@ -27,6 +27,7 @@
 
 <script>
 import { shell } from 'electron'
+import { t } from 'common/ui/translation'
 
 export default {
   data () {
@@ -54,6 +55,7 @@ export default {
     }
   },
   methods: {
+    t,
     handleMoreClick () {
       if (typeof this.more === 'string') {
         shell.openExternal(this.more)

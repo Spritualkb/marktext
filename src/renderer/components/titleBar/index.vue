@@ -9,7 +9,7 @@
       :class="[{ 'active': active }, { 'tabs-visible': showTabBar }, { 'frameless': titleBarStyle === 'custom' }, { 'isOsx': isOsx }]"
     >
       <div class="title" @dblclick.stop="toggleMaxmizeOnMacOS">
-        <span v-if="!filename">MarkText</span>
+        <span v-if="!filename">MarkText 中文版</span>
         <span v-else>
           <span
             v-for="(path, index) of paths"
@@ -41,18 +41,21 @@
         <el-tooltip
           v-if="wordCount"
           class="item"
-          :content="`${wordCount[show]} ${HASH[show].full + (wordCount[show] > 1 ? 's' : '')}`"
+          :content="`${HASH[show].full}：${wordCount[show]}`"
           placement="bottom-end"
         >
           <div slot="content">
             <div class="title-item">
-              <span class="front">Words:</span><span class="text">{{wordCount['word']}}</span>
+              <span class="front">词数：</span><span class="text">{{wordCount['word']}}</span>
             </div>
             <div class="title-item">
-              <span class="front">Characters:</span><span class="text">{{wordCount['character']}}</span>
+              <span class="front">字符数：</span><span class="text">{{wordCount['character']}}</span>
             </div>
             <div class="title-item">
-              <span class="front">Paragraphs:</span><span class="text">{{wordCount['paragraph']}}</span>
+              <span class="front">段落数：</span><span class="text">{{wordCount['paragraph']}}</span>
+            </div>
+            <div class="title-item">
+              <span class="front">总字符数（含空格）：</span><span class="text">{{wordCount['all']}}</span>
             </div>
           </div>
           <div
@@ -110,20 +113,20 @@ export default {
     this.isOsx = isOsx
     this.HASH = {
       word: {
-        short: 'W',
-        full: 'word'
+        short: '词',
+        full: '词数'
       },
       character: {
-        short: 'C',
-        full: 'character'
+        short: '字',
+        full: '字符数'
       },
       paragraph: {
-        short: 'P',
-        full: 'paragraph'
+        short: '段',
+        full: '段落数'
       },
       all: {
-        short: 'A',
-        full: '(with space)character'
+        short: '总',
+        full: '总字符数（含空格）'
       }
     }
     this.windowIconMinimize = minimizePath
@@ -171,9 +174,9 @@ export default {
       const hasOpenFolder = this.project && this.project.name
       let title = ''
       if (value) {
-        title = hasOpenFolder ? `${value} - ${this.project.name}` : `${value} - MarkText`
+        title = hasOpenFolder ? `${value} - ${this.project.name}` : `${value} - MarkText 中文版`
       } else {
-        title = hasOpenFolder ? this.project.name : 'MarkText'
+        title = hasOpenFolder ? this.project.name : 'MarkText 中文版'
       }
 
       document.title = title

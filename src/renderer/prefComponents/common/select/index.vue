@@ -1,7 +1,7 @@
 <template>
   <section class="pref-select-item" :class="{'ag-underdevelop': disable}">
     <div class="description" v-if="description">
-      <span>{{description}}:</span>
+      <span>{{t(description)}}:</span>
       <i class="el-icon-info"
         v-if="more"
         @click="handleMoreClick"
@@ -13,20 +13,21 @@
       :disabled="disable"
     >
       <el-option
-        v-for="item in options"
+        v-for="item in translatedOptions"
         :key="item.value"
         :label="item.label"
         :value="item.value">
       </el-option>
     </el-select>
     <div v-if="notes" class="notes">
-      {{notes}}
+      {{t(notes)}}
     </div>
   </section>
 </template>
 
 <script>
 import { shell } from 'electron'
+import { t } from 'common/ui/translation'
 
 export default {
   data () {
@@ -53,7 +54,16 @@ export default {
       }
     }
   },
+  computed: {
+    translatedOptions () {
+      return this.options.map(item => ({
+        ...item,
+        label: t(item.label)
+      }))
+    }
+  },
   methods: {
+    t,
     handleMoreClick () {
       if (typeof this.more === 'string') {
         shell.openExternal(this.more)

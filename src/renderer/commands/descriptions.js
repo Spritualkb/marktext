@@ -1,3 +1,5 @@
+import { t } from 'common/ui/translation'
+
 const commandDescriptions = Object.freeze({
   // ============================================
   // # Key binding descriptions
@@ -121,5 +123,6 @@ const commandDescriptions = Object.freeze({
 })
 
 export default id => {
-  return commandDescriptions[id]
+  const description = commandDescriptions[id]
+  return description ? t(description) : description
 }

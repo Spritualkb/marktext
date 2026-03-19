@@ -10,13 +10,13 @@
         <svg class="icon icon-arrow" :class="{'fold': !showOpenedFiles}" aria-hidden="true" @click.stop="toggleOpenedFiles()">
           <use xlink:href="#icon-arrow"></use>
         </svg>
-        <span class="default-cursor text-overflow" @click.stop="toggleOpenedFiles()">Opened files</span>
-        <a href="javascript:;" @click.stop="saveAll(false)" title="Save All">
+        <span class="default-cursor text-overflow" @click.stop="toggleOpenedFiles()">已打开文件</span>
+        <a href="javascript:;" @click.stop="saveAll(false)" title="全部保存">
           <svg class="icon" aria-hidden="true">
             <use xlink:href="#icon-save-all"></use>
           </svg>
         </a>
-        <a href="javascript:;" @click.stop="saveAll(true)" title="Close All">
+        <a href="javascript:;" @click.stop="saveAll(true)" title="全部关闭">
           <svg class="icon" aria-hidden="true">
             <use xlink:href="#icon-close-all"></use>
           </svg>

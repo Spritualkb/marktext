@@ -2,11 +2,11 @@
   <div class="pref-cb-legal-notices">
     <el-checkbox v-model="uploaderService.agreedToLegalNotices"></el-checkbox>
     <span>
-      By using {{ uploaderService.name }}, you agree to {{ uploaderService.name }}'s
-      <span class="link" @click="openUrl(uploaderService.privacyUrl)">Privacy Statement</span>
-      and
-      <span class="link" @click="openUrl(uploaderService.tosUrl)">Terms of Service</span>.
-      <span v-if="!uploaderService.isGdprCompliant">This service cannot be used in Europe due to GDPR issues.</span>
+      使用 {{ uploaderService.name }} 即表示你同意 {{ uploaderService.name }} 的
+      <span class="link" @click="openUrl(uploaderService.privacyUrl)">隐私声明</span>
+      和
+      <span class="link" @click="openUrl(uploaderService.tosUrl)">服务条款</span>。
+      <span v-if="!uploaderService.isGdprCompliant">由于 GDPR 问题，该服务无法在欧洲使用。</span>
     </span>
   </div>
 </template>

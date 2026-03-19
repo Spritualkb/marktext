@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { t } from 'common/ui/translation'
 import { showAboutDialog } from '../actions/help'
 import * as actions from '../actions/marktext'
 
@@ -6,19 +7,19 @@ import * as actions from '../actions/marktext'
 
 export default function (keybindings) {
   return {
-    label: 'MarkText',
+    label: 'MarkText 中文版',
     submenu: [{
-      label: 'About MarkText',
+      label: '关于 MarkText 中文版',
       click (menuItem, focusedWindow) {
         showAboutDialog(focusedWindow)
       }
     }, {
-      label: 'Check for updates...',
+      label: t('Check for updates...'),
       click (menuItem, focusedWindow) {
         actions.checkUpdates(focusedWindow)
       }
     }, {
-      label: 'Preferences',
+      label: t('Preferences'),
       accelerator: keybindings.getAccelerator('file.preferences'),
       click () {
         actions.userSetting()
@@ -26,32 +27,32 @@ export default function (keybindings) {
     }, {
       type: 'separator'
     }, {
-      label: 'Services',
+      label: t('Services'),
       role: 'services',
       submenu: []
     }, {
       type: 'separator'
     }, {
-      label: 'Hide MarkText',
+      label: '隐藏 MarkText 中文版',
       accelerator: keybindings.getAccelerator('mt.hide'),
       click () {
         actions.osxHide()
       }
     }, {
-      label: 'Hide Others',
+      label: t('Hide Others'),
       accelerator: keybindings.getAccelerator('mt.hide-others'),
       click () {
         actions.osxHideAll()
       }
     }, {
-      label: 'Show All',
+      label: t('Show All'),
       click () {
         actions.osxShowAll()
       }
     }, {
       type: 'separator'
     }, {
-      label: 'Quit MarkText',
+      label: '退出 MarkText 中文版',
       accelerator: keybindings.getAccelerator('file.quit'),
       click: app.quit
     }]

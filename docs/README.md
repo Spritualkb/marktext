@@ -1,29 +1,29 @@
-# User Documentation
+# 用户文档
 
-Welcome to the end-user documentation of MarkText.
+欢迎查看 MarkText 中文版的终端用户文档。
 
 ![](assets/marktext-interface-2.png)
 
-**Quick start:**
+**快速开始：**
 
-- [Basics](BASICS.md)
-- [Editing in depth](EDITING.md)
-- [Spelling](SPELLING.md)
-- [Markdown syntax](MARKDOWN_SYNTAX.md)
+- [基础用法](BASICS.md)
+- [深入编辑](EDITING.md)
+- [拼写检查](SPELLING.md)
+- [Markdown 语法](MARKDOWN_SYNTAX.md)
 
-**Further documents:**
+**更多文档：**
 
-- [Frequently asked questions (FAQ)](FAQ.md)
-- [Application data directory](APPLICATION_DATA_DIRECTORY.md)
-- [Command line interface](CLI.md)
-- [Environment variables](ENVIRONMENT.md)
-- [Export a document](EXPORT.md)
-- [Image uploader configuration](IMAGE_UPLOADER_CONFIGRATION.md)
-- [Installation instructions](../README.md#download-and-installation)
-- [Key bindings](KEYBINDINGS.md)
-- [Portable mode](PORTABLE.md)
-- [Preferences](PREFERENCES.md)
-- [Themes](THEMES.md)
-- [Themes for exporting](EXPORT_THEMES.md)
+- [常见问题（FAQ）](FAQ.md)
+- [应用数据目录](APPLICATION_DATA_DIRECTORY.md)
+- [命令行接口](CLI.md)
+- [环境变量](ENVIRONMENT.md)
+- [导出文档](EXPORT.md)
+- [图片上传器配置](IMAGE_UPLOADER_CONFIGRATION.md)
+- [安装说明](../README.md)
+- [快捷键](KEYBINDINGS.md)
+- [便携模式](PORTABLE.md)
+- [偏好设置](PREFERENCES.md)
+- [主题](THEMES.md)
+- [导出主题](EXPORT_THEMES.md)
 
-Interested in developer documentation? Please see [here](dev/README.md).
+如果你想查看开发者文档，请前往 [这里](dev/README.md)。

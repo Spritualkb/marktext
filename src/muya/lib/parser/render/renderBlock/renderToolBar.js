@@ -1,5 +1,6 @@
 // used for render table tookbar or others.
 import { h } from '../snabbdom'
+import { t } from 'common/ui/translation'
 import { CLASS_OR_ID } from '../../../config'
 import TableIcon from '../../../assets/pngicon/table/table@2x.png'
 import AlignLeftIcon from '../../../assets/pngicon/algin_left/2.png'
@@ -9,23 +10,23 @@ import DeleteIcon from '../../../assets/pngicon/table_delete/2.png'
 
 export const TABLE_TOOLS = Object.freeze([{
   label: 'table',
-  title: 'Resize Table',
+  title: t('Resize Table'),
   icon: TableIcon
 }, {
   label: 'left',
-  title: 'Align Left',
+  title: t('Align Left'),
   icon: AlignLeftIcon
 }, {
   label: 'center',
-  title: 'Align Center',
+  title: t('Align Center'),
   icon: AlignCenterIcon
 }, {
   label: 'right',
-  title: 'Align Right',
+  title: t('Align Right'),
   icon: AlignRightIcon
 }, {
   label: 'delete',
-  title: 'Delete Table',
+  title: t('Delete Table'),
   icon: DeleteIcon
 }])
 
